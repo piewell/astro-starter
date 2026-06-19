@@ -44,19 +44,6 @@ button {
   border: 0px;
 }
 
-/* Show cursor, unless disabled */
-input,
-button,
-a,
-select {
-  cursor: pointer;
-
-  &:disabled,
-  &[aria-disabled="true"] {
-    cursor: not-allowed;
-  }
-}
-
 /* Avoid text overflows */
 p,
 h1,

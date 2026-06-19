@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "project": ["src/**"],
+  "tags": ["-lintignore"],
+  "paths": {
+    "@/*": ["src/*"]
+  },
+  "ignoreDependencies": [
+    // Needed for prettier
+    "prettier-plugin-astro",
+    // Needed for eslint-plugin-astro
+    "@typescript-eslint/parser"
+  ],
+  // Allow astro files to export types
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  }
+}
