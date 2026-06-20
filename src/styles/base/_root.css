@@ -26,8 +26,8 @@
   --rounded-base: 0.5rem;
 
   /* Containers */
-  --container-width-max: 900px;
-  --container-padding-inline: 2rem;
+  --container-width-max: 56rem;
+  --container-padding-inline: --fluid(24px, 60px);
   --container-padding-block-start: 1.5rem;
   --container-padding-block-end: 1.5rem;
 
