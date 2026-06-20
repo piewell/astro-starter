@@ -68,3 +68,9 @@ h5,
 h6 {
   text-wrap: balance;
 }
+
+ol,
+ul {
+  padding: 0;
+  margin: 0;
+}
