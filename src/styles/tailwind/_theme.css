@@ -12,11 +12,14 @@
   --color-secondary-light: hsl(from var(--color-secondary-base) h s 40%);
 
   --text-*: initial;
-  --text-head1: clamp(2.44rem, 2.38vw + 1.85rem, 3.75rem);
-  --text-head2: clamp(1.2rem, 0.7vw + 1.2rem, 1.5rem);
-  --text-head3: clamp(1.19rem, 0.7vw + 1.2rem, 1.2rem);
-  --text-base: clamp(1rem, 0.34vw + 0.91rem, 1.19rem);
-  --text-sm: clamp(0.75rem, 0.34vw + 0.91rem, 0.875rem);
+  --text-xxl: --fluid(44px, 60px);
+  --text-xl: --fluid(24px, 32px);
+  --text-lg: --fluid(20px, 24px);
+
+  --text-base: --fluid(16px, 18px);
+  --text-base--line-height: 1.5;
+
+  --text-sm: --fluid(12px, 14px);
 
   --font-weight-*: initial;
   --font-weight-heading: 600;

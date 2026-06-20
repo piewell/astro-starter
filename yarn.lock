@@ -769,12 +769,14 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     "@tailwindcss/postcss": "npm:^4.3.1"
     "@types/node": "npm:^26.0.0"
+    "@types/postcss-functions": "npm:^4"
     "@typescript-eslint/parser": "npm:^8.61.1"
     astro: "npm:^6.4.8"
     eslint: "npm:^10.5.0"
     eslint-plugin-astro: "npm:^1.7.0"
     knip: "npm:^6.17.1"
     postcss: "npm:^8.5.15"
+    postcss-functions: "npm:^4.0.2"
     postcss-html: "npm:^1.8.1"
     prettier: "npm:^3.8.4"
     prettier-plugin-astro: "npm:^0.14.1"
@@ -2058,6 +2060,15 @@ __metadata:
   dependencies:
     undici-types: "npm:~8.3.0"
   checksum: 10c0/f36e21634fd8e8ded162ca486508bd8bb229d398a8d5541f6d8c1255968d4464e53327a77f403b216ef98e3b6f6956882eef83e4857d4bc2be9569dd55d37aae
+  languageName: node
+  linkType: hard
+
+"@types/postcss-functions@npm:^4":
+  version: 4.0.4
+  resolution: "@types/postcss-functions@npm:4.0.4"
+  dependencies:
+    postcss: "npm:^8.0.0"
+  checksum: 10c0/a1af10f45e605d412e815dde405060e27ca527638468aff656104e1fceed64f85368fe3cf5e639d8ee57e28bcdc14af9d23b30034e775fcd385737f49c9e17b2
   languageName: node
   linkType: hard
 
@@ -5829,6 +5840,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"postcss-functions@npm:^4.0.2":
+  version: 4.0.2
+  resolution: "postcss-functions@npm:4.0.2"
+  dependencies:
+    postcss-value-parser: "npm:^4.0.0"
+  peerDependencies:
+    postcss: ^8.0.0
+  checksum: 10c0/1ee271a639ba08a7abdb53eddd434eb4f13574ef7d26adf4b8623fd141422713672044becb9273c9d7373ddc7f399b4ef5659afb5c1073a2a344b7cd1f460489
+  languageName: node
+  linkType: hard
+
 "postcss-html@npm:^1.8.1":
   version: 1.8.1
   resolution: "postcss-html@npm:1.8.1"
@@ -5879,14 +5901,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-value-parser@npm:^4.2.0":
+"postcss-value-parser@npm:^4.0.0, postcss-value-parser@npm:^4.2.0":
   version: 4.2.0
   resolution: "postcss-value-parser@npm:4.2.0"
   checksum: 10c0/f4142a4f56565f77c1831168e04e3effd9ffcc5aebaf0f538eee4b2d465adfd4b85a44257bb48418202a63806a7da7fe9f56c330aebb3cac898e46b4cbf49161
   languageName: node
   linkType: hard
 
-"postcss@npm:8.5.15, postcss@npm:^8.5.15, postcss@npm:^8.5.6":
+"postcss@npm:8.5.15, postcss@npm:^8.0.0, postcss@npm:^8.5.15, postcss@npm:^8.5.6":
   version: 8.5.15
   resolution: "postcss@npm:8.5.15"
   dependencies:
