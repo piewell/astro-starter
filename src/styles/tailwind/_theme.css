@@ -1,7 +1,17 @@
 @theme {
-  /* --color-*: initial; */
+  --color-*: initial;
+  --color-light: hsl(167, 33%, 95%);
+  --color-light-muted: hsl(167, 33%, 69%);
+  --color-dark: hsl(159, 56%, 7%);
+  --color-dark-muted: hsl(159, 56%, 14%);
 
-  /* --text-*: initial; */
+  --color-primary-base: hsl(153, 70%, 28%);
+  --color-primary-light: hsl(from var(--color-primary-base) h s 40%);
+
+  --color-secondary-base: hsl(205, 100%, 30%);
+  --color-secondary-light: hsl(from var(--color-secondary-base) h s 40%);
+
+  --text-*: initial;
   --text-head1: clamp(2.44rem, 2.38vw + 1.85rem, 3.75rem);
   --text-head2: clamp(1.2rem, 0.7vw + 1.2rem, 1.5rem);
   --text-head3: clamp(1.19rem, 0.7vw + 1.2rem, 1.2rem);

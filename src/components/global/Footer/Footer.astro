@@ -1,0 +1,27 @@
+---
+import Container from "@/components/layout/Container";
+
+const year = new Date().getFullYear()
+---
+
+<Container as="footer" class="footer" bgColor="dark">
+  <span>&copy; {year}</span>
+  <a href="https://github.com/piewell/">@piewell</a>
+  <button>Example Button</button>
+</Container>
+
+<style>
+  @layer components {
+    .footer {
+      > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-block-start: 4rem;
+        padding-block-end: 2rem;
+      }
+    }
+  }
+</style>

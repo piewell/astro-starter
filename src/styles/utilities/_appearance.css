@@ -1,0 +1,16 @@
+[class*="a-bg-"] {
+  color: var(--color);
+  background-color: var(--bg-color);
+}
+
+.a-bg-dark {
+  --color: var(--color-light);
+  --color-muted: var(--color-light-muted);
+  --header-color: var(--color);
+
+  --bg-color: var(--color-dark);
+  --border-color: var(--color-dark-muted);
+
+  --color-primary: var(--color-primary-light);
+  --color-secondary: var(--color-secondary-light);
+}

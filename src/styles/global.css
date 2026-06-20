@@ -1,5 +1,5 @@
 /* Global styles */
-@layer reset, theme, root, base, components, page, layout, utilities;
+@layer reset, theme, root, base, components, page, layout, app-utilities, utilities;
 
 @import "tailwind/_theme.css";
 @import "tailwindcss/theme.css" layer(theme);
@@ -7,8 +7,9 @@
 @import "base/_reset.css" layer(reset);
 
 @import "base/_root.css" layer(base);
-@import "base/_base.css" layer(base);
 @import "base/_appearance.css" layer(base);
 @import "base/_typography.css" layer(base);
+
+@import "utilities/_appearance.css" layer(app-utilities);
 
 @import "tailwindcss/utilities.css" layer(utilities);

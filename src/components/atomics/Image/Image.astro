@@ -9,16 +9,18 @@ const { src, alt = "", caption } = Astro.props as Props;
 ---
 
 <figure class="figure space-y-2">
-    <img src={src} alt={alt}/>
-  <div class="text-sm italic caption">{caption}</div>
+  <img src={src} alt={alt}/>
+  {caption && <figcaption class="text-sm italic caption">{caption}</figcaption>}
 </figure>
 
 <style>
-  .figure {		
-    img { border-radius: var(--rounded-base); }
-  }
-  
-  .caption {
-    color: var(--color-secondary);
+  @layer components {
+    .figure {		
+      img { border-radius: var(--rounded-base); }
+    }
+    
+    .caption {
+      color: var(--color-muted);
+    }
   }
 </style>

@@ -1,0 +1,21 @@
+---
+import Container from "@/components/layout/Container";
+---
+
+<Container as="nav" aria-label="Site">
+  <ul>
+    <li>
+      <a href="/">Home</a>
+    </li>
+  </ul>
+</Container>
+
+<style>
+  @layer components {
+    ul {
+      display: flex;
+      gap: 1rem;
+      list-style-type: none;
+    }
+  }
+</style>
