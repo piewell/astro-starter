@@ -5,7 +5,7 @@ root = true
 
 # Matches multiple files with brace expansion notation
 # Set default charset
-[*.{js,cjs,mjs,css,astro}]
+[*.{ts,js,cjs,mjs,css,astro}]
 charset = utf-8
 indent_style = space
 indent_size = 2

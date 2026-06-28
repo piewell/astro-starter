@@ -1,0 +1,125 @@
+---
+import BaseLayout from "@/components/page/BaseLayout";
+import Section from "@/components/layout/Section";
+import Swatch from "@/pages/colors/-components/Swatch";
+
+const baseH = Astro.locals.hue;
+
+const sequential = [
+  "#f7fcfd",
+  "#e0ecf4",
+  "#bfd3e6",
+  "#9ebcda",
+  "#8c96c6",
+  "#8c6bb1",
+  "#88419d",
+  "#810f7c",
+];
+
+const diverging = [
+  "#8e0152",
+  "#c51b7d",
+  "#de77ae",
+  "#f1b6da",
+  "#fde0ef",
+  "#f7f7f7",
+  "#e6f5d0",
+  "#b8e186",
+  "#7fbc41",
+  "#4d9221",
+  "#276419",
+];
+
+const muted = ["#22223b", "#4a4e69", "#9a8c98", "#c9ada7", "#f2e9e4"];
+
+const test = ["#43304C", "#445A4E", "#C7D3AF", "#E1B998", "#FFF9ED", "#0A1916"];
+---
+
+<BaseLayout title="Astro Zen">
+  <Section as="header">
+    <div class="t-rte">
+      <h1><span class="t-highlight font-bold">Color</span> Zen</h1>
+    </div>
+  </Section>
+  <Section>
+    <div class="t-rte">
+      <p class="text-lg font-semibold">Change colors programatically ✨</p>
+      <input
+        id="colorRange"
+        type="range"
+        min="0"
+        max="360"
+        class="w-full mt-6"
+        value={baseH}
+      />
+      <hr />
+      <div class="l-grid color-grid">
+        <div class="swatch-group col-span-full">
+          {sequential.map((color) => <Swatch color={color} hueAdjust={30} />)}
+        </div>
+        <div class="swatch-group col-span-full">
+          {diverging.map((color) => <Swatch color={color} hueAdjust={-10} />)}
+        </div>
+        <div class="swatch-group">
+          {test.map((color) => <Swatch color={color} hueAdjust={50} />)}
+        </div>
+        <div class="swatch-group">
+          {muted.map((color) => <Swatch color={color} hueAdjust={70} />)}
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { actions } from "astro:actions";
+
+  const rangeEl = document.getElementById("colorRange") as HTMLInputElement;
+
+  function initInputValue() {
+    const baseH =
+      sessionStorage.getItem("astro-zen-hue") || rangeEl.value || "0";
+    rangeEl.value = baseH;
+  }
+
+  initInputValue();
+
+  function setValue() {
+    if (!rangeEl) return;
+
+    const value = rangeEl.value;
+    document.documentElement.style.setProperty("--accent-h", value);
+  }
+
+  rangeEl.addEventListener("input", () => {
+    setValue();
+  });
+
+  rangeEl.addEventListener("change", async () => {
+    const value = rangeEl.value;
+    sessionStorage.setItem("astro-zen-hue", value);
+
+    const { data, error } = await actions.setHue({ hue: parseInt(value, 0) });
+    if (error) {
+      throw Error(error.message);
+    } else {
+      console.debug(data);
+    }
+  });
+</script>
+
+<style>
+  @layer app-components {
+    .color-grid {
+      --grid-min: 20rem;
+      --grid-gap: 3rem;
+    }
+
+    .swatch-group {
+      display: flex;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+  }
+</style>

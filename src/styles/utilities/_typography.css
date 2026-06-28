@@ -1,5 +1,33 @@
 .t-rte {
   > * + *:not(:empty) {
-    margin-block-start: 1em;
+    margin-block-start: 0.875em;
+  }
+}
+
+.t-highlight {
+  color: var(--color-accent); /* fallback if text-fill-color breaks */
+  background-image: linear-gradient(
+    24deg,
+    var(--color-accent) 30%,
+    var(--accent-complementary)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 100% 200%;
+  background-position-y: 30%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    background-position-y: 0%;
+    animation: gradient-shift 8s var(--ease-fluid) infinite;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position-y: 30%;
+  }
+  50% {
+    background-position-y: 70%;
   }
 }

@@ -18,10 +18,10 @@ function round(n) {
 }
 
 export default function fluid(
-  minSize,
   maxSize,
-  minBreakpoint = "25rem",
+  minSize,
   maxBreakpoint = "75rem",
+  minBreakpoint = "25rem",
   ...rest
 ) {
   if (!minSize || !maxSize) {

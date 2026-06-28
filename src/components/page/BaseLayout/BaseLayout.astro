@@ -1,0 +1,46 @@
+---
+import Nav from "@/components/page/Nav";
+import Footer from "@/components/page/Footer";
+import { Font } from "astro:assets";
+import "@/styles/global.css";
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"body"> {
+  title: string;
+}
+
+const baseH = Astro.locals.hue;
+
+const { title, ...rest } = Astro.props as Props;
+---
+
+<!doctype html>
+<html lang="en" style={{ "--accent-h": baseH }}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <!-- Astro will imoprt this first before before any other CSS -->
+    <link rel="stylesheet" href="/layer.css" />
+    <Font cssVariable="--font-base" />
+    <Font cssVariable="--font-header" />
+  </head>
+  <body {...rest}>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  function initHue() {
+    const baseH = sessionStorage.getItem("astro-zen-hue");
+    document.documentElement.style.setProperty("--accent-h", baseH);
+  }
+
+  initHue();
+</script>

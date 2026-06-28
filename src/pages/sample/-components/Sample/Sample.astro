@@ -1,0 +1,57 @@
+---
+import Button from "@/components/atomic/Button";
+import CheckboxGroup from "@/components/form/CheckboxGroup";
+import Input from "@/components/form/Input";
+import RadioGroup from "@/components/form/RadioGroup";
+import Select from "@/components/form/Select";
+import Textarea from "@/components/form/Textarea";
+import Section, { type SectionProps } from "@/components/layout/Section";
+import Link from "@/components/atomic/Link";
+
+export interface Props {
+  bgColor?: SectionProps["bgColor"];
+}
+---
+
+<Section {...Astro.props}>
+  <div class="t-rte">
+    <h3>Duis ac <span class="text-highlight">vehicula</span> ante.</h3>
+    <p>
+      Mauris vitae posuere leo. Donec vel orci dolor. Pellentesque habitant
+      morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+    </p>
+    <p><Link href="#" label="Curabitur ut aliquet erat" /></p>
+    <hr />
+    <RadioGroup
+      legend="Radio Group"
+      options={[
+        { label: "Radio Ga-ga", value: "1" },
+        { label: "Radio Goo-goo", value: "2" },
+        { label: "Radio blah-blah", value: "3" },
+      ]}
+      defaultValue="1"
+    />
+    <CheckboxGroup
+      legend="Checkbox Group"
+      options={[
+        { label: "Radio Ga-ga", value: "1" },
+        { label: "Radio Goo-goo", value: "2" },
+        { label: "Radio blah-blah", value: "3" },
+      ]}
+      defaultValue="1"
+    />
+    <Input type="text" label="Input" />
+    <Select
+      label="Select"
+      options={[
+        { label: "1", value: "1" },
+        { label: "2", value: "2" },
+      ]}
+    />
+    <Textarea label="Textarea" />
+    <div class="flex flex-wrap gap-3">
+      <Button label="Heavy" variant="heavy" />
+      <Button label="Outline" />
+    </div>
+  </div>
+</Section>

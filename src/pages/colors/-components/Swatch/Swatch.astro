@@ -1,0 +1,26 @@
+---
+interface Props {
+  color: string;
+  hueAdjust?: number;
+  lightAdjust?: number;
+}
+
+const { color, hueAdjust = 0, lightAdjust = 0 } = Astro.props;
+
+const style = {
+  "--swatch-color": `oklch(from ${color} calc(l + ${lightAdjust}) c calc(var(--accent-h) + h + ${hueAdjust}))`,
+};
+---
+
+<div class="swatch" style={style}></div>
+
+<style>
+  @layer app-components {
+    /* css */
+    .swatch {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      background-color: var(--swatch-color);
+    }
+  }
+</style>

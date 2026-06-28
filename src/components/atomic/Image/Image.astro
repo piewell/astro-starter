@@ -1,0 +1,64 @@
+---
+import { Image as BaseImage, type LocalImageProps } from "astro:assets";
+
+type ImageProps = Pick<
+  LocalImageProps,
+  "src" | "fit" | "width" | "height" | "position"
+>;
+
+export interface Props extends ImageProps {
+  alt?: string;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  caption,
+  src,
+  alt = "",
+  fit,
+  width,
+  height,
+  position,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = caption ? "figure" : "div";
+
+if (!src) return null;
+
+const imgStyle = {
+  "object-fit": fit,
+  "object-position": position,
+};
+---
+
+<Tag class:list={[className]} {...rest}>
+  <BaseImage
+    class="image"
+    src={src}
+    alt={alt}
+    format="webp"
+    fit={fit}
+    width={width}
+    height={height}
+    position={position}
+    style={imgStyle}
+  />
+  {
+    caption && (
+      <figcaption class="text-sm italic text-muted mt-2">{caption}</figcaption>
+    )
+  }
+</Tag>
+
+<style>
+  @layer app-components {
+    .image {
+      border-radius: var(--rounded-base);
+      inline-size: 100%;
+      block-size: auto;
+    }
+  }
+</style>

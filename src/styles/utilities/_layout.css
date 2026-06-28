@@ -1,0 +1,5 @@
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--grid-min, 0), 1fr));
+  gap: var(--grid-gap, 0);
+}

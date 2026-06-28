@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends Omit<HTMLAttributes<'a'>, "children"> {
+  label: string;
+}
+
+const { label, ...rest } = Astro.props as Props;
+---
+<a {...rest}><span>{label}</span></a>
