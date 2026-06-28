@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type InputProps = HTMLAttributes<"input">;
+
+export interface Props extends HTMLAttributes<"textarea"> {
+  label: string;
+  name?: string;
+  type?: InputProps["type"];
+}
+
+const uid = crypto.randomUUID();
+
+const { label, class: className, name = uid, ...rest } = Astro.props;
+---
+
+<div class:list={["grid gap-1", className]}>
+  <label for={uid} class="t-label">{label}</label>
+  <textarea id={uid} name={name} {...rest}></textarea>
+</div>

@@ -18,6 +18,9 @@ body {
   line-height: 1.5;
   /* Improve text rendering */
   -webkit-font-smoothing: antialiased;
+  /* Improve text decorators */
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
 }
 
 /* Improve media defaults */
@@ -73,4 +76,22 @@ ol,
 ul {
   padding: 0;
   margin: 0;
+}
+
+:where([href]) {
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+legend {
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }

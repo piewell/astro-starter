@@ -1,68 +1,52 @@
 ---
-import BaseLayout from '@/components/global/BaseLayout';
-import Card from '@/components/layout/Card';
-import Image from '@/components/atomics/Image';
-import Container from '@/components/layout/Container';
+import Button from "@/components/atomic/Button";
+import BaseLayout from "@/components/page/BaseLayout";
+import Section from "@/components/layout/Section";
+import Image from "@/components/atomic/Image";
+import Link from "@/components/atomic/Link";
+import heroImg from "@/images/mt-hood-mirror-lake.jpg";
 ---
 
 <BaseLayout title="Astro Zen">
-  <Container as="header">
-    <h1><span class="text-gradient">Astro</span> Zen</h1>
-  </Container>
-  <Container innerClass="space-y-10">
+  <Section as="header">
+    <h1><span class="t-highlight font-bold">Astro</span> Zen</h1>
+    <Image
+      class="mt-2"
+      src={heroImg}
+      caption="Mt. Hood reflected in Mirror Lake, Oregon"
+      height="300"
+      width="752"
+      position="top"
+    />
+  </Section>
+  <Section>
     <div class="t-rte">
-      <Image src="./imgs/inline-image.jpeg" caption="Mountain Summit, Bob Ross"/>
       <h2>Lorem ipsum dolor sit amet</h2>
-      <p>Duis in purus varius, gravida nisi non, venenatis ligula. Duis molestie quam interdum, convallis lectus eget, fringilla libero. Curabitur ut aliquet erat. Mauris vitae posuere leo. Donec vel orci dolor. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec sollicitudin viverra diam. Sed lacinia nulla nec mattis laoreet. Sed finibus ligula id est venenatis, id semper elit ultricies.</p>
+      <p>
+        Duis in purus varius, gravida nisi non, venenatis ligula. Duis molestie
+        quam interdum, convallis lectus eget, fringilla libero.
+      </p>
+      <p><Link href="#" label="Curabitur ut aliquet erat" /></p>
+      <hr />
       <h3>Duis ac vehicula ante.</h3>
-      <p>Cras efficitur porta faucibus. Etiam tortor ligula, maximus ut elit non, dictum mollis quam. Aenean gravida aliquet feugiat. Nullam ac scelerisque dolor. Morbi accumsan in urna at aliquet. Nulla vitae augue lacinia, maximus quam non, viverra dolor. Sed hendrerit mauris in arcu aliquet, vel ullamcorper diam tempus.</p>
+      <p>
+        Mauris vitae posuere leo. Donec vel orci dolor. Pellentesque habitant
+        morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+      </p>
+      <p>
+        Donec sollicitudin viverra diam. Sed lacinia nulla nec mattis laoreet.
+        Sed finibus ligula id est venenatis, id semper elit ultricies.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <Button label="Heavy" variant="heavy" />
+        <Button label="Outline" variant="outline" />
+      </div>
     </div>
-    <ul class="link-card-grid">
-      <Card
-        as="li"
-        href="/"
-        title="Sed blandit tellus in viverra viverra."
-        body="Praesent quis augue tincidunt, ultrices tortor a, cursus turpis. Nulla tempus lacinia ultricies. Fusce nisl justo, fermentum et tortor id, aliquam hendrerit nibh. "
-      />
-      <Card
-        as="li"
-        href="/"
-        title="Mauris faucibus."
-        body="Aenean laoreet consectetur leo vitae fringilla. Vestibulum iaculis commodo tellus sit amet interdum. Integer posuere vestibulum tellus et luctus."
-      />
-    </ul>
-  </Container>
-</BaseLayout>
+  </Section>
 
-<style>
-  @layer app-components {
-    .text-gradient {
-      font-weight: 900;
-      background-image: var(--astro-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 100% 200%;
-      background-position-y: 100%;
-      border-radius: 0.4rem;
-      animation: pulse 4s ease-in-out infinite;
+  <style>
+    @layer app-components {
+      /* css */
     }
-  
-    @keyframes pulse {
-      0%,
-      100% {
-        background-position-y: 0%;
-      }
-      50% {
-        background-position-y: 80%;
-      }
-    }
-  
-    .link-card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
-      gap: 1rem;
-      padding: 0;
-      --hello: --pxToRem(13px);
-    }
-  }
-</style>
+  </style>
+</BaseLayout>

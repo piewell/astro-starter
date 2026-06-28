@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"input"> {
+  label: string;
+  value: string;
+  defaultValue?: string;
+  name?: string;
+}
+
+const uid = crypto.randomUUID();
+
+const {
+  label,
+  value,
+  defaultValue,
+  name = `${uid}-checkbox`,
+  ...rest
+} = Astro.props;
+---
+
+<label class:list={["flex gap-1"]}>
+  <input
+    name={name}
+    type="checkbox"
+    value={value}
+    checked={defaultValue === value}
+    {...rest}
+  />
+  <span>{label}</span>
+</label>

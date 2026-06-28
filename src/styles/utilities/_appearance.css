@@ -1,16 +1,20 @@
-[class*="a-bg-"] {
-  color: var(--color);
+:where([class*="a-bg-"]) {
+  /* Default vars */
+  --link-color: var(--color-accent);
+  --color-header: var(--color);
+
   background-color: var(--bg-color);
+  color: var(--color);
+  accent-color: var(--color-accent);
+  font-weight: var(--font-weight-base);
+}
+
+.a-bg-light {
+  color-scheme: light;
+  --font-weight-base: 400;
 }
 
 .a-bg-dark {
-  --color: var(--color-light);
-  --color-muted: var(--color-light-muted);
-  --header-color: var(--color);
-
-  --bg-color: var(--color-dark);
-  --border-color: var(--color-dark-muted);
-
-  --color-primary: var(--color-primary-light);
-  --color-secondary: var(--color-secondary-light);
+  color-scheme: dark;
+  --font-weight-base: 300;
 }

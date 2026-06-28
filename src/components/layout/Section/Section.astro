@@ -1,0 +1,44 @@
+---
+export interface Props {
+  as?: "section" | "footer" | "div" | "header" | "nav";
+  class?: string;
+  bgColor?: "light" | "dark";
+}
+
+const {
+  as = "section",
+  class: className,
+  bgColor = "none",
+  ...rest
+} = Astro.props;
+
+const Tag = as;
+---
+
+<Tag class:list={["wrapper", className, `a-bg-${bgColor}`]} {...rest}>
+  <div class={"inner"}>
+    <slot />
+  </div>
+</Tag>
+
+<style>
+  @layer app-components {
+    .wrapper {
+      &.a-bg-light + .a-bg-light,
+      &.a-bg-dark + .a-bg-dark,
+      &.a-bg-none + .a-bg-none {
+        --container-padding-block-start: 0;
+      }
+    }
+
+    .inner {
+      max-inline-size: calc(
+        var(--container-width-max) + var(--container-padding-inline) * 2
+      );
+      margin-inline: auto;
+      padding-inline: var(--container-padding-inline);
+      padding-block-start: var(--container-padding-block-start);
+      padding-block-end: var(--container-padding-block-end);
+    }
+  }
+</style>

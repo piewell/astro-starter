@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"button"> {
+  label: string;
+  variant?: "heavy" | "outline";
+}
+
+const { label, variant = "outline", ...rest } = Astro.props as Props;
+---
+
+<button class={"button"} data-variant={variant} {...rest}>{label}</button>
+
+<style>
+  @layer app-components {
+    .button {
+      &[data-variant="heavy"] {
+        &:not(:hover) {
+          background-color: var(--color-accent);
+          color: var(--bg-color);
+          border-color: var(--color-accent);
+        }
+      }
+    }
+  }
+</style>

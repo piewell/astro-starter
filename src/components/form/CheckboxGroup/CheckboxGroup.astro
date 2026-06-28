@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Checkbox from "../Checkbox";
+
+export interface Props extends HTMLAttributes<"input"> {
+  legend?: string;
+  options: { label: string; value: string; disabled?: boolean }[];
+  defaultValue?: string;
+  name?: string;
+  value?: string;
+}
+
+const uid = crypto.randomUUID();
+
+const {
+  legend,
+  options,
+  defaultValue,
+  name = `${uid}-radio`,
+  ...rest
+} = Astro.props;
+---
+
+<fieldset class:list={["flex flex-wrap gap-3"]}>
+  {legend && <legend class="t-label">{legend}</legend>}
+  {
+    options.map((option) => (
+      <Checkbox
+        name={name}
+        label={option.label}
+        value={option.value}
+        checked={defaultValue === option.value}
+        {...rest}
+      />
+    ))
+  }
+</fieldset>

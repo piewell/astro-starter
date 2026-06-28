@@ -4,11 +4,12 @@
 
 @import "base/_reset.css" layer(reset);
 
-@import "base/_root.css" layer(base);
-@import "base/_appearance.css" layer(base);
-@import "base/_typography.css" layer(base);
+@import "base/_root.css" layer(app-base);
+@import "base/_appearance.css" layer(app-base);
+@import "base/_typography.css" layer(app-base);
 
 @import "utilities/_appearance.css" layer(app-utilities);
+@import "utilities/_layout.css" layer(app-utilities);
 @import "utilities/_typography.css" layer(app-utilities);
 
 @import "tailwindcss/utilities.css" layer(utilities);

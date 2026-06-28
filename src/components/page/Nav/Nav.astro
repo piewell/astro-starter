@@ -1,0 +1,28 @@
+---
+import Section from "@/components/layout/Section";
+import Link from "@/components/atomic/Link";
+---
+
+<Section as="nav" aria-label="Site">
+  <ul>
+    <li>
+      <Link href="/" label="Home" />
+    </li>
+    <li>
+      <Link href="/sample" label="Sample" />
+    </li>
+    <li>
+      <Link href="/colors" label="Colors" />
+    </li>
+  </ul>
+</Section>
+
+<style>
+  @layer app-components {
+    ul {
+      display: flex;
+      gap: 1rem;
+      list-style-type: none;
+    }
+  }
+</style>

@@ -1,48 +1,58 @@
 /* Root variables */
 :root {
-  --color: var(--color-dark);
-  --color-muted: var(--color-dark-muted);
-  --header-color: var(--color);
+  color-scheme: light dark;
 
-  --bg-color: var(--color-light);
-  --border-color: var(--color-light-muted);
+  --accent-h: 274;
+  --accent-h-c: calc(var(--accent-h) - 180);
 
-  --color-primary: var(--color-primary-base);
-  --color-secondary: var(--color-secondary-base);
+  --accent-h-anogA: calc(var(--accent-h) + 30);
+  --accent-h-anogB: calc(var(--accent-h) - 30);
 
-  --astro-gradient: linear-gradient(
-    0deg,
-    var(--color-primary),
-    var(--color-secondary)
+  --accent-h-triA: calc(var(--accent-h) + 120);
+  --accent-h-triB: calc(var(--accent-h) - 120);
+
+  --color: var(--color-base);
+  --bg-color: light-dark(
+    oklch(97% 0.012 var(--accent-h)),
+    oklch(16% 0.02 var(--accent-h))
+  );
+  --border-color: light-dark(
+    oklch(89% 0.018 var(--accent-h)),
+    oklch(28% 0.024 var(--accent-h))
+  );
+  --color-header: var(--color);
+
+  --accent: light-dark(
+    oklch(52% 0.27 var(--accent-h)),
+    oklch(74% 0.21 var(--accent-h))
   );
 
-  --card-gradient: linear-gradient(
-    45deg,
-    var(--color-primary),
-    var(--color-secondary) 30%,
-    var(--border-color) 60%
+  --link-color: var(--color-accent);
+
+  /* font */
+  --font-weight-heading: 600;
+  --font-weight-base: 400;
+
+  --accent-complementary: light-dark(
+    oklch(52% 0.27 var(--accent-h-c)),
+    oklch(74% 0.2 var(--accent-h-c))
   );
 
-  --rounded-base: 0.5rem;
+  --rounded-base: 0.25rem;
 
   /* Containers */
-  --container-width-max: 56rem;
-  --container-padding-inline: --fluid(24px, 60px);
-  --container-padding-block-start: 1.5rem;
-  --container-padding-block-end: 1.5rem;
+  --container-width-max: 47rem;
+  --container-padding-inline: --fluid(60px, 24px);
+  --container-padding-block-start: --fluid(60px, 40px);
+  --container-padding-block-end: --fluid(60px, 40px);
 
-  color-scheme: light dark;
+  /* Buttons */
+  --button-border-radius: 0.125rem;
+  --button-font-weight: 400;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color: var(--color-light);
-    --color-muted: var(--color-light-muted);
-
-    --bg-color: var(--color-dark);
-    --border-color: var(--color-dark-muted);
-
-    --color-primary: var(--color-primary-light);
-    --color-secondary: var(--color-secondary-light);
+    --font-weight-base: 300;
   }
 }

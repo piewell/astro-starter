@@ -1,13 +1,15 @@
 /* Global typography styles */
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-base);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-base);
 }
 
 :where(h1, h2, h3) {
+  font-family: var(--font-header);
   font-weight: var(--font-weight-heading);
-  color: var(--header-color);
+  color: var(--color-header);
 }
 
 :where(h1) {
