@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - eslint-plugin-astro@3.2.3
+  - knip@6.49.0
