@@ -10,7 +10,7 @@ jobs:
   lint-and-format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install pnpm and Node.js
         uses: pnpm/setup@v3
         # The newer pnpm/setup action installs both pnpm and Node.js in a single step,
