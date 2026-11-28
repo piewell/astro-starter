@@ -8,10 +8,10 @@
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "lint": "yarn lint:js & yarn lint:css",
+    "lint": "pnpm lint:js & pnpm lint:css",
     "lint:js": "eslint .",
     "lint:css": "stylelint '**/*.{css,astro}'",
-    "fix": "yarn fix:js & yarn fix:css & yarn pretty",
+    "fix": "pnpm fix:js & pnpm fix:css & pnpm pretty",
     "fix:js": "eslint . --fix",
     "fix:css": "stylelint '**/*.{css,astro}'",
     "types": "tsc",
@@ -45,5 +45,5 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
-  "packageManager": "yarn@4.7.0"
+  "packageManager": "pnpm@12.23.0"
 }
