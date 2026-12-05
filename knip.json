@@ -5,12 +5,6 @@
   "paths": {
     "@/*": ["src/*"]
   },
-  "ignoreDependencies": [
-    // Needed for prettier
-    "prettier-plugin-astro",
-    // Needed for eslint-plugin-astro
-    "@typescript-eslint/parser"
-  ],
   // Allow astro files to export types
   "ignoreExportsUsedInFile": {
     "interface": true,

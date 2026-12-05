@@ -12,20 +12,11 @@
   --accent-h-triB: calc(var(--accent-h) - 120);
 
   --color: var(--color-base);
-  --bg-color: light-dark(
-    oklch(97% 0.012 var(--accent-h)),
-    oklch(16% 0.02 var(--accent-h))
-  );
-  --border-color: light-dark(
-    oklch(89% 0.018 var(--accent-h)),
-    oklch(28% 0.024 var(--accent-h))
-  );
+  --bg-color: light-dark(oklch(97% 0.012 var(--accent-h)), oklch(16% 0.02 var(--accent-h)));
+  --border-color: light-dark(oklch(89% 0.018 var(--accent-h)), oklch(28% 0.024 var(--accent-h)));
   --color-header: var(--color);
 
-  --accent: light-dark(
-    oklch(52% 0.27 var(--accent-h)),
-    oklch(74% 0.21 var(--accent-h))
-  );
+  --accent: light-dark(oklch(52% 0.27 var(--accent-h)), oklch(74% 0.21 var(--accent-h)));
 
   --link-color: var(--color-accent);
 

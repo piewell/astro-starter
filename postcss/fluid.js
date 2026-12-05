@@ -32,9 +32,7 @@ export default function fluid(
 
   if (rest.length > 0) {
     throw new Error(
-      `The --fluid(…) function only accepts 4 arguments, but received ${
-        rest.length + 1
-      }.`,
+      `The --fluid(…) function only accepts 4 arguments, but received ${rest.length + 1}.`,
     );
   }
 

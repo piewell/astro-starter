@@ -4,9 +4,9 @@ A simple starter template with Astro, TailwindCSS, and Typescript.
 
 Includes:
 
-- Eslint and Stylelint, for finding and fixing issues 🛠️
+- Oxlint and Stylelint, for finding and fixing issues 🛠️
 - Knip, to keep dependencies in check 👀
-- Prettier, to tidy things up 🧹
+- Oxfmt, to tidy things up 🧹
 
 ## 🚀 Project Structure
 

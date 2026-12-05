@@ -2,23 +2,11 @@
   --color-*: initial;
   --color-header: var(--color);
 
-  --color-base: light-dark(
-    oklch(20% 0.045 var(--accent-h)),
-    oklch(93% 0.04 var(--accent-h))
-  );
-  --color-muted: light-dark(
-    oklch(46% 0.052 var(--accent-h)),
-    oklch(64% 0.046 var(--accent-h))
-  );
-  --color-faint: light-dark(
-    oklch(53% 0.055 var(--accent-h)),
-    oklch(58% 0.05 var(--accent-h))
-  );
+  --color-base: light-dark(oklch(20% 0.045 var(--accent-h)), oklch(93% 0.04 var(--accent-h)));
+  --color-muted: light-dark(oklch(46% 0.052 var(--accent-h)), oklch(64% 0.046 var(--accent-h)));
+  --color-faint: light-dark(oklch(53% 0.055 var(--accent-h)), oklch(58% 0.05 var(--accent-h)));
 
-  --color-accent: light-dark(
-    oklch(46% 0.27 var(--accent-h)),
-    oklch(78% 0.21 var(--accent-h))
-  );
+  --color-accent: light-dark(oklch(46% 0.27 var(--accent-h)), oklch(78% 0.21 var(--accent-h)));
 
   --color-accent-complementary: var(--accent-complementary);
 

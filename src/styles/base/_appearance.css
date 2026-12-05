@@ -44,8 +44,7 @@ body {
 
 :where(input, button, select, textarea, [href]) {
   &:focus-visible {
-    outline: var(--outline-width, 2px) solid
-      var(--outline-color, var(--color-accent));
+    outline: var(--outline-width, 2px) solid var(--outline-color, var(--color-accent));
     outline-offset: var(--outline-offset, 2px);
   }
 }
