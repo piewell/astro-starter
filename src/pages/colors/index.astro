@@ -2,37 +2,10 @@
 import BaseLayout from "@/components/page/BaseLayout";
 import Section from "@/components/layout/Section";
 import Swatch from "@/pages/colors/-components/Swatch";
+import Sample from "../-components/Sample";
 
 const baseH = Astro.locals.hue;
 
-const sequential = [
-  "#f7fcfd",
-  "#e0ecf4",
-  "#bfd3e6",
-  "#9ebcda",
-  "#8c96c6",
-  "#8c6bb1",
-  "#88419d",
-  "#810f7c",
-];
-
-const diverging = [
-  "#8e0152",
-  "#c51b7d",
-  "#de77ae",
-  "#f1b6da",
-  "#fde0ef",
-  "#f7f7f7",
-  "#e6f5d0",
-  "#b8e186",
-  "#7fbc41",
-  "#4d9221",
-  "#276419",
-];
-
-const muted = ["#22223b", "#4a4e69", "#9a8c98", "#c9ada7", "#f2e9e4"];
-
-const test = ["#43304C", "#445A4E", "#C7D3AF", "#E1B998", "#FFF9ED", "#0A1916"];
 ---
 
 <BaseLayout title="Astro Zen">
@@ -55,20 +28,100 @@ const test = ["#43304C", "#445A4E", "#C7D3AF", "#E1B998", "#FFF9ED", "#0A1916"];
       <hr />
       <div class="l-grid color-grid">
         <div class="swatch-group col-span-full">
-          {sequential.map((color) => <Swatch color={color} hueAdjust={30} />)}
+          <h2>Complementary</h2>
+          <ul>
+            <li><Swatch /></li>
+            <li><Swatch hueAdjust={180} /></li>
+          </ul>
         </div>
         <div class="swatch-group col-span-full">
-          {diverging.map((color) => <Swatch color={color} hueAdjust={-10} />)}
+          <h2>Analogous</h2>
+          <ul>
+            <li><Swatch hueAdjust={-30} /></li>
+            <li><Swatch /></li>
+            <li><Swatch hueAdjust={30} /></li>
+          </ul>
         </div>
-        <div class="swatch-group">
-          {test.map((color) => <Swatch color={color} hueAdjust={50} />)}
+        <div class="swatch-group col-span-full">
+          <h2>Triadic</h2>
+          <ul>
+            <li><Swatch hueAdjust={-120} /></li>
+            <li><Swatch /></li>
+            <li><Swatch hueAdjust={120} /></li>
+          </ul>
         </div>
-        <div class="swatch-group">
-          {muted.map((color) => <Swatch color={color} hueAdjust={70} />)}
+        <div class="swatch-group col-span-full">
+          <h2>Monochrome</h2>
+          <ul>
+            <li><Swatch lightness={.93} chroma={0.05} /></li>
+            <li><Swatch lightness={.86} chroma={0.09} /></li>
+            <li><Swatch lightness={.76} chroma={0.14} /></li>
+            <li><Swatch lightness={.64} chroma={0.19} /></li>
+            <li><Swatch lightness={.52} chroma={0.24} /></li>
+            <li><Swatch lightness={.42} chroma={0.22} /></li>
+            <li><Swatch lightness={.34} chroma={0.18} /></li>
+            <li><Swatch lightness={.26} chroma={0.13} /></li>
+            <li><Swatch lightness={.18} chroma={0.08} /></li>
+            <li><Swatch lightness={.12} chroma={0.04} /></li>
+          </ul>
+        </div>
+        <div class="swatch-group col-span-full">
+          <h2>Sequential</h2>
+          <ul>
+            <li><Swatch lightness={.987} chroma={.005} hueAdjust={-119} /></li>
+            <li><Swatch lightness={.936} chroma={.016} hueAdjust={-94} /></li>
+            <li><Swatch lightness={.857} chroma={.034} hueAdjust={-83} /></li>
+            <li><Swatch lightness={.783} chroma={.053} hueAdjust={-82} /></li>
+            <li><Swatch lightness={.682} chroma={.071} hueAdjust={-55} /></li>
+            <li><Swatch lightness={.588} chroma={.109} hueAdjust={-25} /></li>
+            <li><Swatch lightness={0.504} chroma={.155} hueAdjust={-13} /></li>
+            <li><Swatch lightness={.425} chroma={.183} /></li>
+          </ul>
+          <ul>
+            <li><Swatch lightness={.987} chroma={.005} hueAdjust={119} /></li>
+            <li><Swatch lightness={.936} chroma={.016} hueAdjust={94} /></li>
+            <li><Swatch lightness={.857} chroma={.034} hueAdjust={83} /></li>
+            <li><Swatch lightness={.783} chroma={.053} hueAdjust={82} /></li>
+            <li><Swatch lightness={.682} chroma={.071} hueAdjust={55} /></li>
+            <li><Swatch lightness={.588} chroma={.109} hueAdjust={25} /></li>
+            <li><Swatch lightness={0.504} chroma={.155} hueAdjust={13} /></li>
+            <li><Swatch lightness={.425} chroma={.183} /></li>
+          </ul>
+        </div>
+        <div class="swatch-group col-span-full">
+          <h2>Diverging</h2>
+          <ul>
+            <li><Swatch lightness={.42} chroma={.17} /></li>
+            <li><Swatch lightness={.54} chroma={0.21} hueAdjust={3} /></li>
+            <li><Swatch lightness={.70} chroma={0.14} hueAdjust={7} /></li>
+            <li><Swatch lightness={.84} chroma={0.08} hueAdjust={14} /></li>
+            <li><Swatch lightness={.93} chroma={0.03} hueAdjust={10} /></li>
+            <li><Swatch lightness={.97} chroma={0.01} hueAdjust={-5} /></li>
+            <li><Swatch lightness={.85} chroma={0.05} hueAdjust={-230} /></li>
+            <li><Swatch lightness={.85} chroma={0.12} hueAdjust={-227} /></li>
+            <li><Swatch lightness={.72} chroma={0.16} hueAdjust={-224} /></li>
+            <li><Swatch lightness={.59} chroma={0.17} hueAdjust={-219} /></li>
+            <li><Swatch lightness={.45} chroma={0.12} hueAdjust={-215} /></li>
+          </ul>
+          <ul>
+            <li><Swatch lightness={.42} chroma={.17} /></li>
+            <li><Swatch lightness={.54} chroma={0.21} hueAdjust={3} /></li>
+            <li><Swatch lightness={.70} chroma={0.14} hueAdjust={7} /></li>
+            <li><Swatch lightness={.84} chroma={0.08} hueAdjust={14} /></li>
+            <li><Swatch lightness={.93} chroma={0.03} hueAdjust={10} /></li>
+            <li><Swatch lightness={.97} chroma={0.01} hueAdjust={5} /></li>
+            <li><Swatch lightness={.85} chroma={0.05} hueAdjust={230} /></li>
+            <li><Swatch lightness={.85} chroma={0.12} hueAdjust={227} /></li>
+            <li><Swatch lightness={.72} chroma={0.16} hueAdjust={224} /></li>
+            <li><Swatch lightness={.59} chroma={0.17} hueAdjust={219} /></li>
+            <li><Swatch lightness={.45} chroma={0.12} hueAdjust={215} /></li>
+          </ul>
         </div>
       </div>
     </div>
   </Section>
+  <Sample />
+  <Sample bgColor="light" />
 </BaseLayout>
 
 <script>
@@ -117,9 +170,26 @@ const test = ["#43304C", "#445A4E", "#C7D3AF", "#E1B998", "#FFF9ED", "#0A1916"];
 
     .swatch-group {
       display: flex;
+      flex-direction: column;
       gap: 0.625rem;
-      flex-wrap: wrap;
-      align-items: end;
+      
+      h2 {
+        font-family: var(--font-base);
+        font-size: var(--text-base);
+      }
+      
+      ul {
+        list-style-type: none;
+        display: flex;
+        gap: 0.625rem;
+        flex-wrap: wrap;
+        align-items: end;
+      }
+    }
+    
+    .swatch {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
     }
   }
 </style>

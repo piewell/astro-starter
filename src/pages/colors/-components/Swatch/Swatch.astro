@@ -1,14 +1,23 @@
 ---
 interface Props {
-  color: string;
+  color?: string;
   hueAdjust?: number;
+  chromaAdjust?: number;
   lightAdjust?: number;
+  lightness?: number;
+  chroma?: number;
+  hue?: number;
 }
 
-const { color, hueAdjust = 0, lightAdjust = 0 } = Astro.props;
+const { color, hueAdjust = 0, chromaAdjust = 0, lightAdjust = 0, ...props} = Astro.props;
+
+const from = color || "var(--accent)";
+const lightness = props.lightness || `calc(l + ${lightAdjust})`;
+const hue = props.hue || `calc(h + ${hueAdjust})`;
+const chroma = props.chroma || `calc(c + ${chromaAdjust})`;
 
 const style = {
-  "--swatch-color": `oklch(from ${color} calc(l + ${lightAdjust}) c calc(var(--accent-h) + h + ${hueAdjust}))`,
+  "--swatch-color": `oklch(from ${from} ${lightness} ${chroma} ${hue})`
 };
 ---
 

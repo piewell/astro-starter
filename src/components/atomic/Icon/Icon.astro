@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import * as Icons from './icons';
+
+export type IconKey = keyof typeof Icons;
+
+export interface Props extends HTMLAttributes<"svg"> {
+  name: IconKey;
+}
+
+const {name, ...props} = Astro.props;
+
+const Icon = Icons[name];
+---
+
+<Icon {...props} />

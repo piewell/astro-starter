@@ -5,7 +5,8 @@ import Input from "@/components/form/Input";
 import RadioGroup from "@/components/form/RadioGroup";
 import Select from "@/components/form/Select";
 import Textarea from "@/components/form/Textarea";
-import Section, { type SectionProps } from "@/components/layout/Section";
+import Section from "@/components/layout/Section";
+import type { SectionProps } from "@/components/layout/Section";
 import Link from "@/components/atomic/Link";
 
 export interface Props {
@@ -50,8 +51,8 @@ export interface Props {
     />
     <Textarea label="Textarea" />
     <div class="flex flex-wrap gap-3">
-      <Button label="Heavy" variant="heavy" />
       <Button label="Outline" />
+      <Button label="Fill" variant="fill" postIcon="ArrowRight" />
     </div>
   </div>
 </Section>

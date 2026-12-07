@@ -5,20 +5,20 @@
   --accent-h: 274;
   --accent-h-c: calc(var(--accent-h) - 180);
 
-  --accent-h-anogA: calc(var(--accent-h) + 30);
-  --accent-h-anogB: calc(var(--accent-h) - 30);
+  --ink: light-dark(oklch(20% 0.005 var(--accent-h)), oklch(98.7% 0.005 var(--accent-h)));
+  --muted: light-dark(oklch(46% 0.052 var(--accent-h)), oklch(64% 0.046 var(--accent-h)));
+  --faint: light-dark(oklch(53% 0.055 var(--accent-h)), oklch(58% 0.05 var(--accent-h)));
 
-  --accent-h-triA: calc(var(--accent-h) + 120);
-  --accent-h-triB: calc(var(--accent-h) - 120);
+  --bg-color: light-dark(
+    oklch(98.7% 0.005 calc(var(--accent-h) + 119)),
+    oklch(20% 0.005 calc(var(--accent-h) + 119))
+  );
+  --border-color: light-dark(oklch(82% 0.005 var(--accent-h)), oklch(38% 0.005 var(--accent-h)));
+  --ink-header: var(--ink);
 
-  --color: var(--color-base);
-  --bg-color: light-dark(oklch(97% 0.012 var(--accent-h)), oklch(16% 0.02 var(--accent-h)));
-  --border-color: light-dark(oklch(89% 0.018 var(--accent-h)), oklch(28% 0.024 var(--accent-h)));
-  --color-header: var(--color);
+  --accent: light-dark(oklch(42.5% 0.183 var(--accent-h)), oklch(70% 0.21 var(--accent-h)));
 
-  --accent: light-dark(oklch(52% 0.27 var(--accent-h)), oklch(74% 0.21 var(--accent-h)));
-
-  --link-color: var(--color-accent);
+  --link-color: var(--accent);
 
   /* font */
   --font-weight-heading: 600;

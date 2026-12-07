@@ -9,7 +9,7 @@ body {
 :where(h1, h2, h3) {
   font-family: var(--font-header);
   font-weight: var(--font-weight-heading);
-  color: var(--color-header);
+  color: var(--ink-header);
 }
 
 :where(h1) {

@@ -5,8 +5,8 @@
 }
 
 .t-highlight {
-  color: var(--color-accent); /* fallback if text-fill-color breaks */
-  background-image: linear-gradient(24deg, var(--color-accent) 30%, var(--accent-complementary));
+  color: var(--accent); /* fallback if text-fill-color breaks */
+  background-image: linear-gradient(24deg, var(--accent) 30%, var(--accent-complementary));
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: 100% 200%;

@@ -1,11 +1,11 @@
 :where([class*="a-bg-"]) {
   /* Default vars */
-  --link-color: var(--color-accent);
-  --color-header: var(--color);
+  --link-color: var(--accent);
+  --ink-header: var(--ink);
 
   background-color: var(--bg-color);
-  color: var(--color);
-  accent-color: var(--color-accent);
+  color: var(--ink);
+  accent-color: var(--accent);
   font-weight: var(--font-weight-base);
 }
 

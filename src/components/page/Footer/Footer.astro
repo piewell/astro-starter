@@ -5,23 +5,23 @@ import Link from "@/components/atomic/Link";
 const year = new Date().getFullYear();
 ---
 
-<Section as="footer" class="footer">
-  <span class="text-muted"><span class="text-faint">&copy;</span> {year}</span>
-  <Link href="https://github.com/piewell/" label="@piewell" />
+<Section as="footer">
+  <div class="footer-inner">
+    <span class="text-muted"><span class="text-faint">&copy;</span> {year}</span>
+    <Link href="https://github.com/piewell/" label="@piewell" />
+  </div>
 </Section>
 
 <style>
   @layer app-components {
-    .footer {
-      > div {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 1rem;
-        padding-block-start: 4rem;
-        padding-block-end: 4rem;
-      }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-block-start: 4rem;
+      padding-block-end: 4rem;
     }
   }
 </style>
