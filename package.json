@@ -31,7 +31,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/postcss-functions": "^4.0.4",
-    "knip": "^6.51.1",
+    "knip": "^6.54.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "postcss": "^8.5.34",
