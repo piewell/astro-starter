@@ -20,14 +20,14 @@
     "knip": "knip"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.15",
-    "astro": "7.4.14",
+    "@astrojs/node": "^11.2.1",
+    "astro": "7.5.2",
     "astro-heroicons": "^2.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/compiler-rs": "^0.5.3",
-    "@astrojs/ts-plugin": "^1.11.0",
+    "@astrojs/compiler-rs": "^0.6.0",
+    "@astrojs/ts-plugin": "^1.11.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/postcss-functions": "^4.0.4",
